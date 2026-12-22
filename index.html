@@ -32,15 +32,16 @@
 <section class="view" id="view-home">
   <div class="hero">
     <h1>What do you want to do today?</h1>
-    <p>Drop a file and Lekha suggests the right tool. Everything happens on this device.</p>
+    <p>Open a file and start right away. Everything happens on this device.</p>
   </div>
-  <label class="drop homedrop" id="home-drop"><input type="file" id="home-file" accept=".pdf,application/pdf,image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp,.docx" multiple hidden>
-    <span class="dic"><i data-ic="upload" data-s="30"></i></span><b>Drop PDFs, photos or Word files here</b><small>PDF · JPG · PNG · HEIC · TIFF · WebP · DOCX — opened right here in your browser</small><span class="btn accent">Choose files</span></label>
-  <div class="suggest" id="home-suggest" hidden>
-    <div class="sghead"><div><b id="sg-title"></b><small id="sg-files"></small></div><button class="btn ghost sm" id="sg-cancel" type="button">Cancel</button></div>
-    <div class="sgopts" id="sg-opts"></div>
+  <div class="quick" id="quick">
+    <button type="button" class="qbtn b-edit" data-q="open"><span class="qic"><i data-ic="file" data-s="26"></i></span><span class="qtx"><b>Open a PDF</b><small>Read, sign, write, highlight or summarise</small></span></button>
+    <button type="button" class="qbtn b-edit" data-q="sign"><span class="qic"><i data-ic="sign" data-s="26"></i></span><span class="qtx"><b>Sign a document</b><small>Put your signature on a PDF</small></span></button>
+    <button type="button" class="qbtn b-convert" data-q="scan"><span class="qic"><i data-ic="camera" data-s="26"></i></span><span class="qtx"><b>Scan paper</b><small>Take photos, get one PDF</small></span></button>
   </div>
-  <h2 class="blkh">Or pick what you want to do</h2>
+  <label class="dropline" id="home-drop"><input type="file" id="home-file" accept=".pdf,application/pdf,image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp,.docx" multiple hidden><i data-ic="upload" data-s="20"></i><span>Or drop any PDF, photo or Word file here — it opens straight away</span><span class="btn sm">Choose files</span></label>
+  <input type="file" id="q-sign" accept=".pdf,application/pdf" hidden>
+  <h2 class="blkh">All tools</h2>
   <div class="hblocks" id="home-blocks"></div>
   <div class="feats">
     <span><i data-ic="lock" data-s="15"></i>100% private, no uploads</span>
@@ -80,7 +81,7 @@
 <!-- ALL-IN-ONE -->
 <section class="view tool t-edit t-studio" id="view-studio" data-step="1" hidden>
   <div class="tool-head">
-    <div class="tt"><span class="ic"><i data-ic="layers" data-s="22"></i></span><div><h2>All-in-one</h2><p>Combine, arrange, add text and sign — then save one PDF.</p></div></div>
+    <div class="tt"><span class="ic"><i data-ic="layers" data-s="22"></i></span><div><h2>Your document</h2><p>Sign, write, highlight or summarise — then save.</p></div></div>
     <ol class="steps"><li>Add files</li><li>Arrange, edit, sign &amp; save</li></ol>
   </div>
   <label class="drop"><input type="file" accept=".pdf,application/pdf,image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp" multiple hidden>
@@ -91,6 +92,14 @@
         <button class="btn sm" id="st-addtext"><i data-ic="type" data-s="16"></i><span class="hide-sm">Add </span>Text</button>
         <button class="btn sm" id="st-addsig"><i data-ic="sign" data-s="16"></i><span class="hide-sm">Add </span>Signature</button>
         <label class="btn sm" title="Add a logo, stamp or photo"><input type="file" accept="image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp" hidden id="st-imgfile"><i data-ic="image" data-s="16"></i><span class="hide-sm">Add </span>Image</label>
+        <span class="sep"></span>
+        <button class="btn sm" id="st-hl" type="button" title="Read the document and highlight text"><i data-ic="marker" data-s="16"></i>Highlight</button>
+        <button class="btn sm" id="st-sumbtn" type="button" title="See the key points of the document"><i data-ic="list" data-s="16"></i>Summary</button>
+        <div class="morewrap"><button class="btn sm" id="st-more" type="button" aria-expanded="false" aria-haspopup="true">More<i data-ic="down" data-s="14"></i></button>
+          <div class="menu" id="st-moremenu" hidden>
+            <button type="button" class="mitem b-edit" data-act="split"><span class="tic"><i data-ic="scissors" data-s="18"></i></span><span class="ttx"><b>Split into files</b><small>Pull out pages or break it into several PDFs</small></span></button>
+            <button type="button" class="mitem b-convert" data-act="topng"><span class="tic"><i data-ic="image" data-s="18"></i></span><span class="ttx"><b>Save pages as pictures</b><small>Every page as a JPG or PNG</small></span></button>
+          </div></div>
         <span class="grow"></span>
         <span class="pageind" id="st-pageind"></span>
         <span class="sep"></span>
@@ -98,6 +107,7 @@
         <span class="zoomval" id="st-zval">100%</span>
         <button class="btn sm icon" id="st-zin" title="Zoom in"><i data-ic="plus" data-s="16"></i></button>
         <button class="btn sm" id="st-zfit">Fit</button>
+        <button class="btn sm primary" id="st-save2" type="button"><i data-ic="download" data-s="16"></i>Save</button>
       </div>
       <div class="stbody">
         <div class="stside">
@@ -156,6 +166,7 @@
 <section class="view tool t-view" id="view-view" data-step="1" hidden>
   <div class="tool-head">
     <div class="tt"><span class="ic"><i data-ic="book" data-s="22"></i></span><div><h2>View &amp; Highlight</h2><p>Read, search and highlight a PDF.</p></div></div>
+    <a class="btn sm backdoc" id="v-back" href="#studio" hidden><i data-ic="pen" data-s="15"></i>Back to editing</a>
     <ol class="steps"><li>Open a PDF</li><li>Read, highlight &amp; save</li></ol>
   </div>
   <label class="drop"><input type="file" accept=".pdf,application/pdf" hidden>
