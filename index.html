@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-web>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lekha · លេខា — private PDF tools with Khmer support</title>
+<script src="/theme.js"></script>
+<meta name="description" content="Lekha (លេខា): free private PDF tools in Khmer and English. Merge, split, organize, read, summarise and highlight, sign, add Khmer text, scan and convert images. Nothing is uploaded.">
+<meta name="theme-color" content="#1e2f5e">
+<meta property="og:title" content="Lekha · លេខា"><meta property="og:description" content="Lekha (លេខា): free private PDF tools in Khmer and English. Merge, split, organize, read, summarise and highlight, sign, add Khmer text, scan and convert images. Nothing is uploaded."><meta property="og:image" content="/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lekha">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;700&family=Moul&family=Noto+Sans+Khmer:wght@400;700&display=block">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true"><svg class="lk-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="lk-tile" x="1" y="1" width="62" height="62" rx="16"/><path d="M21 13c1 9-1 21-3 31 5-2 9-2.5 13-2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44.5c5.5 0 11-2.2 11-6s-5-3.8-6.8-.7c-2 3.6.5 8 4.4 7.8 2.2-.1 4.2-1.2 5.6-2.7" fill="none" stroke="#F2B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Lekha</b><span>លេខា</span></div>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Lekha home"><svg class="lk-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="lk-tile" x="1" y="1" width="62" height="62" rx="16"/><path d="M21 13c1 9-1 21-3 31 5-2 9-2.5 13-2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44.5c5.5 0 11-2.2 11-6s-5-3.8-6.8-.7c-2 3.6.5 8 4.4 7.8 2.2-.1 4.2-1.2 5.6-2.7" fill="none" stroke="#F2B866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lekha</span></a>
+  <nav class="nav blocks" id="blocks" aria-label="Tools"></nav>
+  <button class="srch" id="cmd-open" type="button"><i data-ic="search" data-s="16"></i><span>Search tools</span><kbd>Ctrl K</kbd></button>
+  <span class="privacy"><i data-ic="lock" data-s="14"></i><span>Files never leave this device</span></span>
+  <button class="btn sm install" id="install-btn" hidden title="Install Lekha as an app"><i data-ic="download" data-s="15"></i><span>Install app</span></button>
+  <button class="iconbtn" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Dark mode"><i data-ic="moon" data-s="18"></i></button>
+  <div class="langsw" role="group" aria-label="Language"><button type="button" data-lang="km" lang="km">ខ្មែរ</button><button type="button" data-lang="en">EN</button></div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="view-home">
+  <div class="hero">
+    <h1>What do you want to do today?</h1>
+    <p>Drop a file and Lekha suggests the right tool. Everything happens on this device.</p>
+  </div>
+  <label class="drop homedrop" id="home-drop"><input type="file" id="home-file" accept=".pdf,application/pdf,image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp,.docx" multiple hidden>
+    <span class="dic"><i data-ic="upload" data-s="30"></i></span><b>Drop PDFs, photos or Word files here</b><small>PDF · JPG · PNG · HEIC · TIFF · WebP · DOCX — opened right here in your browser</small><span class="btn accent">Choose files</span></label>
+  <div class="suggest" id="home-suggest" hidden>
+    <div class="sghead"><div><b id="sg-title"></b><small id="sg-files"></small></div><button class="btn ghost sm" id="sg-cancel" type="button">Cancel</button></div>
+    <div class="sgopts" id="sg-opts"></div>
+  </div>
+  <h2 class="blkh">Or pick what you want to do</h2>
+  <div class="hblocks" id="home-blocks"></div>
+  <div class="feats">
+    <span><i data-ic="lock" data-s="15"></i>100% private, no uploads</span>
+    <span><i data-ic="wifi" data-s="15"></i>Works offline</span>
+    <span><i data-ic="check" data-s="15"></i>Khmer fonts built in</span>
+    <span><i data-ic="check" data-s="15"></i>Free, no limits</span>
+  </div>
+</section>
+
+<!-- PDF TO IMAGES -->
+<section class="view tool t-topng" id="view-topng" data-step="1" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="image" data-s="22"></i></span><div><h2>PDF to images</h2><p>Save every page of a PDF as a picture.</p></div></div>
+    <ol class="steps"><li>Open a PDF</li><li>Pick pages &amp; save</li></ol>
+  </div>
+  <label class="drop"><input type="file" accept=".pdf,application/pdf" hidden>
+    <span class="dic"><i data-ic="image" data-s="30"></i></span><b>Drop a PDF here</b><small>Each page becomes a JPG or PNG picture</small><span class="btn accent">Choose file</span></label>
+  <div class="work" hidden>
+    <div class="stage">
+      <div class="bar"><span class="hint" id="tp-hint">Click pages to leave them out.</span><span class="grow"></span><button class="btn sm" id="tp-all" type="button">Select none</button></div>
+      <div class="grid" id="tp-grid"></div>
+    </div>
+    <aside class="panel">
+      <h4>Pictures</h4>
+      <div class="summary" id="tp-sum"></div>
+      <div class="field"><span class="lbl">Format</span><div class="seg" id="tp-fmt"><button type="button" data-f="jpg" class="on">JPG</button><button type="button" data-f="png">PNG</button></div></div>
+      <div class="field"><span class="lbl">Quality</span><div class="seg" id="tp-q"><button type="button" data-q="1.5">Normal</button><button type="button" data-q="2.5" class="on">High</button><button type="button" data-q="4">Print</button></div></div>
+      <div class="field"><label class="lbl" for="tp-name">File name</label><div class="namefield"><input class="input" id="tp-name"><span id="tp-ext">.zip</span></div></div>
+      <div class="pfoot2">
+        <button class="btn primary" id="tp-go" type="button"><i data-ic="download"></i><span>Save pictures</span></button>
+        <button class="btn ghost sm" data-reset="topng" type="button">Close file</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ALL-IN-ONE -->
+<section class="view tool t-edit t-studio" id="view-studio" data-step="1" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="layers" data-s="22"></i></span><div><h2>All-in-one</h2><p>Combine, arrange, add text and sign — then save one PDF.</p></div></div>
+    <ol class="steps"><li>Add files</li><li>Arrange, edit, sign &amp; save</li></ol>
+  </div>
+  <label class="drop"><input type="file" accept=".pdf,application/pdf,image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp" multiple hidden>
+    <span class="dic"><i data-ic="layers" data-s="30"></i></span><b>Drop PDFs or images here</b><small>Add as many as you like — you can add more files at any time</small><span class="btn accent">Choose files</span></label>
+  <div class="work" hidden>
+    <div class="stage">
+      <div class="bar">
+        <button class="btn sm" id="st-addtext"><i data-ic="type" data-s="16"></i><span class="hide-sm">Add </span>Text</button>
+        <button class="btn sm" id="st-addsig"><i data-ic="sign" data-s="16"></i><span class="hide-sm">Add </span>Signature</button>
+        <label class="btn sm" title="Add a logo, stamp or photo"><input type="file" accept="image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp" hidden id="st-imgfile"><i data-ic="image" data-s="16"></i><span class="hide-sm">Add </span>Image</label>
+        <span class="grow"></span>
+        <span class="pageind" id="st-pageind"></span>
+        <span class="sep"></span>
+        <button class="btn sm icon" id="st-zout" title="Zoom out"><i data-ic="minus" data-s="16"></i></button>
+        <span class="zoomval" id="st-zval">100%</span>
+        <button class="btn sm icon" id="st-zin" title="Zoom in"><i data-ic="plus" data-s="16"></i></button>
+        <button class="btn sm" id="st-zfit">Fit</button>
+      </div>
+      <div class="stbody">
+        <div class="stside">
+          <div class="stbtns">
+            <label class="btn sm" title="Add PDFs or images after the current page"><input type="file" accept=".pdf,application/pdf,image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp" multiple hidden id="st-addfile"><i data-ic="plus" data-s="15"></i>Add files</label>
+            <button class="btn sm" id="st-blank" title="Insert a blank page after the current page"><i data-ic="file" data-s="15"></i>Blank</button>
+          </div>
+          <div class="ststrip" id="st-strip"></div>
+        </div>
+        <div class="escroll" id="st-scroll"></div>
+      </div>
+    </div>
+    <aside class="panel" id="st-panel">
+      <div id="sp-none">
+        <h4 style="margin-bottom:12px">Your document</h4>
+        <div class="summary" id="st-sum" style="margin-bottom:14px"></div>
+        <div class="bigadd">
+          <button id="st-addtext2"><span class="ic"><i data-ic="type" data-s="20"></i></span>Text</button>
+          <button id="st-addsig2"><span class="ic"><i data-ic="sign" data-s="20"></i></span>Signature</button>
+          <button id="st-addimg2"><span class="ic"><i data-ic="image" data-s="20"></i></span>Image</button>
+        </div>
+        <ul class="tips" style="margin-top:14px"><li>Drag pages in the strip to reorder them</li><li>Hover a page in the strip to rotate or delete it</li><li>Items are added to the page you're viewing</li></ul>
+        <div id="sp-sigs" style="margin-top:16px" hidden><label class="lbl">Your signatures (click to add again)</label><div class="sigs" id="st-siglist"></div></div>
+      </div>
+      <div id="sp-text" hidden style="display:flex;flex-direction:column;gap:16px">
+        <div class="row" style="justify-content:space-between;align-items:center"><h4>Text</h4><button class="btn ghost sm" data-sdesel>Done</button></div>
+        <div class="field"><textarea class="input" id="st-text" rows="3" placeholder="Type here… / វាយអក្សរនៅទីនេះ…"></textarea></div>
+        <div class="field"><label class="lbl">Font</label><div class="fonts" id="st-fonts"></div></div>
+        <div class="row">
+          <div class="field"><label class="lbl">Size</label><div class="stepper"><button type="button" data-ssz="-1">−</button><input type="number" id="st-size" min="4" max="200"><button type="button" data-ssz="1">+</button></div></div>
+          <div class="field" id="st-boldwrap"><label class="lbl">Style</label><div class="seg"><button id="st-bold" title="Bold"><b>B</b></button></div></div>
+          <div class="field" id="st-weightwrap" hidden><label class="lbl" for="st-weight">Weight</label><select class="input" id="st-weight" style="height:36px;width:128px"></select></div>
+          <div class="field"><label class="lbl">Align</label><div class="seg" id="st-align"><button data-al="left"><i data-ic="al" data-s="16"></i></button><button data-al="center"><i data-ic="ac" data-s="16"></i></button><button data-al="right"><i data-ic="ar" data-s="16"></i></button></div></div>
+        </div>
+        <div class="field"><label class="lbl">Color</label><div class="swatches" id="st-colors"></div></div>
+        <label class="chk srchk"><input type="checkbox" class="searchable" checked><span><b>Searchable text</b><small>Khmer text can be copied and found later in any PDF reader.</small></span></label>
+        <div class="duo"><button class="btn" data-sdup><i data-ic="copy" data-s="16"></i>Duplicate</button><button class="btn danger" data-sdel><i data-ic="trash" data-s="16"></i>Delete</button></div>
+      </div>
+      <div id="sp-image" hidden style="display:flex;flex-direction:column;gap:16px">
+        <div class="row" style="justify-content:space-between;align-items:center"><h4 id="si-title">Signature</h4><button class="btn ghost sm" data-sdesel>Done</button></div>
+        <div class="selprev checker"><img id="si-prev" alt=""></div>
+        <p class="sub" style="margin:0">Drag the corner handle on the page to resize.</p>
+        <div class="duo"><button class="btn" data-sdup><i data-ic="copy" data-s="16"></i>Duplicate</button><button class="btn danger" data-sdel><i data-ic="trash" data-s="16"></i>Delete</button></div>
+      </div>
+      <div class="field" id="st-namefield"><label class="lbl" for="st-name">File name</label><div class="namefield"><input class="input" id="st-name" placeholder="document"><span>.pdf</span></div></div>
+      <div class="pfoot2" style="margin-top:-4px">
+        <button class="btn primary" id="st-go"><i data-ic="download"></i>Save &amp; download</button>
+        <button class="btn ghost sm" data-reset="studio">Start over</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- MPTC FORM -->
+<section class="view tool t-forms" id="view-forms" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="form" data-s="22"></i></span><div><h2>MPTC leave request</h2><p>ទម្រង់ ក · ពាក្យសុំច្បាប់ (១-៥ថ្ងៃ) — ក្រសួងប្រៃសណីយ៍និងទូរគមនាគមន៍</p></div></div>
+    <div class="row" style="gap:8px"><a class="btn sm" id="form-open" target="_blank" rel="noopener"><i data-ic="upload" data-s="15"></i>Open on its own page</a></div>
+  </div>
+  <p class="formnote">Type into the form, tap a signature box to sign, then use the buttons at the top of the form: <b>បោះពុម្ព / រក្សាទុក PDF</b> to print or save a PDF, or <b>Save copy</b> to save a file you can send to the next person to sign. Everything stays on your device.</p>
+  <div class="formframe"><iframe id="form-frame" title="MPTC leave request form (Form A)"></iframe></div>
+</section>
+
+<!-- VIEW -->
+<section class="view tool t-view" id="view-view" data-step="1" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="book" data-s="22"></i></span><div><h2>View &amp; Highlight</h2><p>Read, search and highlight a PDF.</p></div></div>
+    <ol class="steps"><li>Open a PDF</li><li>Read, highlight &amp; save</li></ol>
+  </div>
+  <label class="drop"><input type="file" accept=".pdf,application/pdf" hidden>
+    <span class="dic"><i data-ic="upload" data-s="30"></i></span><b>Drop a PDF here to open it</b><small>Highlights you made before can be edited too</small><span class="btn accent">Choose file</span></label>
+  <div class="work" hidden>
+    <div class="stage">
+      <div class="bar">
+        <button class="btn sm icon" id="v-side" title="Show or hide page thumbnails"><i data-ic="sidebar" data-s="16"></i></button>
+        <span class="pgnav"><input id="v-pg" type="number" min="1" aria-label="Page number"><span id="v-pgn">/ 1</span></span>
+        <span class="sep"></span>
+        <button class="btn sm icon" id="v-zout" title="Zoom out"><i data-ic="minus" data-s="16"></i></button>
+        <span class="zoomval" id="v-zval">100%</span>
+        <button class="btn sm icon" id="v-zin" title="Zoom in"><i data-ic="plus" data-s="16"></i></button>
+        <div class="seg" id="v-fit"><button data-fit="width" title="Fit to width">Width</button><button data-fit="page" title="Fit whole page">Page</button></div>
+        <span class="grow"></span>
+        <div class="seg" id="v-mode"><button data-m="select" class="on" title="Select text, then pick a color"><i data-ic="cursor" data-s="15"></i>Text</button><button data-m="pen" title="Freehand highlighter"><i data-ic="marker" data-s="15"></i>Pen</button></div>
+        <div class="hlsw" id="v-colors"></div>
+        <div class="seg" id="v-pens" hidden><button data-w="6">S</button><button data-w="12" class="on">M</button><button data-w="20">L</button></div>
+        <button class="btn sm icon v-only-sm" id="v-findbtn" title="Search"><i data-ic="search" data-s="16"></i></button>
+        <button class="btn sm icon" id="v-undo" title="Undo (Ctrl+Z)"><i data-ic="undo" data-s="16"></i></button>
+      </div>
+      <div class="vbody"><div class="vside" id="v-thumbs"></div><div class="vscroll" id="v-scroll"></div></div>
+    </div>
+    <aside class="panel">
+      <div class="seg vtabs" id="v-tabs" role="tablist" aria-label="Reading tools"><button type="button" role="tab" data-p="tools" class="on" aria-selected="true">Search &amp; highlights</button><button type="button" role="tab" data-p="summary" aria-selected="false"><i data-ic="list" data-s="15"></i>Summary</button></div>
+      <div class="vpane" id="v-pane-summary" hidden>
+        <div class="seg" id="sum-mode"><button type="button" data-m="short" class="on">Short</button><button type="button" data-m="detail">Detailed</button><button type="button" data-m="page">Page by page</button></div>
+        <div class="sumstat" id="sum-stat"></div>
+        <span class="lbl">Key points</span>
+        <ol class="sumlist" id="sum-out" data-noi18n></ol>
+        <div class="sumact"><button type="button" class="btn sm" id="sum-copy"><i data-ic="copy" data-s="15"></i>Copy</button><button type="button" class="btn sm" id="sum-save"><i data-ic="download" data-s="15"></i>Save as text</button><button type="button" class="btn sm" id="sum-hl"><i data-ic="marker" data-s="15"></i>Highlight key points</button></div>
+        <div class="sumnote"><i data-ic="lock" data-s="15"></i><span>Made on your device. Your PDF is not uploaded anywhere.</span></div>
+        <p class="sumhow">Lekha picks the most important sentences from the document, in the document's own language.</p>
+      </div>
+      <div class="vpane" id="v-pane-tools">
+      <div class="field">
+        <label class="lbl" for="v-q">Search</label>
+        <div class="searchbox"><i data-ic="search" data-s="16"></i><input class="input" id="v-q" placeholder="Find in document… / ស្វែងរក…" autocomplete="off"></div>
+        <div class="snav" id="v-snav" hidden><span id="v-scount"></span><span class="grow"></span>
+          <button class="btn sm icon" id="v-sprev" title="Previous (Shift+Enter)"><i data-ic="up" data-s="15"></i></button>
+          <button class="btn sm icon" id="v-snext" title="Next (Enter)"><i data-ic="down" data-s="15"></i></button>
+          <button class="btn sm" id="v-sall" title="Highlight every match">Highlight all</button></div>
+        <div class="results" id="v-results"></div>
+      </div>
+      <div class="field">
+        <div class="secthead"><span class="lbl" id="v-hlcount">Highlights</span><button class="btn ghost sm" id="v-clear" hidden>Clear all</button></div>
+        <div class="hllist" id="v-hllist"></div>
+      </div>
+      <ul class="tips"><li>Select text, then click a color to highlight</li><li>Use <b>Pen</b> to mark scanned pages by hand</li><li>Click a highlight to recolor or delete it</li></ul>
+      </div>
+      <div class="field"><label class="lbl" for="v-name">File name</label><div class="namefield"><input class="input" id="v-name"><span>.pdf</span></div></div>
+      <div class="pfoot2">
+        <button class="btn primary" id="v-go"><i data-ic="download"></i>Save highlighted PDF</button>
+        <button class="btn ghost sm" data-reset="view">Close file</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- WORD -->
+<section class="view tool t-word" id="view-word" data-step="1" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="word" data-s="22"></i></span><div><h2>Word Viewer</h2><p>Open and read Word documents.</p></div></div>
+    <ol class="steps"><li>Open a .docx</li><li>Read &amp; search</li></ol>
+  </div>
+  <label class="drop"><input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    <span class="dic"><i data-ic="upload" data-s="30"></i></span><b>Drop a Word file (.docx) here</b><small>Old .doc files: open in Word and Save As .docx first</small><span class="btn accent">Choose file</span></label>
+  <div class="work" hidden>
+    <div class="stage">
+      <div class="bar">
+        <button class="btn sm icon" id="w-zout" title="Zoom out"><i data-ic="minus" data-s="16"></i></button>
+        <span class="zoomval" id="w-zval">100%</span>
+        <button class="btn sm icon" id="w-zin" title="Zoom in"><i data-ic="plus" data-s="16"></i></button>
+        <button class="btn sm" id="w-fit" title="Fit page width to the screen">Fit</button>
+        <span class="grow"></span>
+        <button class="btn sm icon v-only-sm" id="w-findbtn" title="Search"><i data-ic="search" data-s="16"></i></button>
+      </div>
+      <div class="wscroll" id="w-scroll"><div id="w-style"></div><div id="w-doc"></div></div>
+    </div>
+    <aside class="panel">
+      <div class="summary" id="w-sum"></div>
+      <div class="field">
+        <label class="lbl" for="w-q">Search</label>
+        <div class="searchbox"><i data-ic="search" data-s="16"></i><input class="input" id="w-q" placeholder="Find in document… / ស្វែងរក…" autocomplete="off"></div>
+        <div class="snav" id="w-snav" hidden><span id="w-scount"></span><span class="grow"></span>
+          <button class="btn sm icon" id="w-sprev" title="Previous (Shift+Enter)"><i data-ic="up" data-s="15"></i></button>
+          <button class="btn sm icon" id="w-snext" title="Next (Enter)"><i data-ic="down" data-s="15"></i></button></div>
+      </div>
+      <button class="btn" id="w-copy"><i data-ic="copy" data-s="16"></i>Copy all text</button>
+      <ul class="tips"><li>Select any text to copy it</li><li>Fonts missing on this device are swapped for built-in Khmer and English fonts</li><li>Your document is opened here and never uploaded</li></ul>
+      <div class="pfoot2"><button class="btn ghost sm" data-reset="word">Close file</button></div>
+    </aside>
+  </div>
+</section>
+
+<!-- IMAGES -->
+<section class="view tool t-images" id="view-images" data-step="1" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="image" data-s="22"></i></span><div><h2>Image to PDF</h2><p>Turn photos and scans into one PDF.</p></div></div>
+    <ol class="steps"><li>Add images</li><li>Arrange &amp; download</li></ol>
+  </div>
+  <label class="drop"><input type="file" accept="image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp,.ico,.jfif" multiple hidden>
+    <span class="dic"><i data-ic="image" data-s="30"></i></span><b>Drop images here</b><small>JPG, PNG, HEIC, WebP, GIF, BMP, TIFF, AVIF or SVG — as many as you like</small><span class="btn accent">Choose images</span></label>
+  <div class="work" hidden>
+    <div class="stage">
+      <div class="bar"><span class="hint">Drag to change the order. Each image becomes one page.</span></div>
+      <div class="grid" id="im-grid"></div>
+    </div>
+    <aside class="panel">
+      <div><h4>Page settings</h4></div>
+      <div class="field"><span class="lbl">Page size</span><div class="seg" id="im-size"><button data-v="a4">A4</button><button data-v="letter">Letter</button><button data-v="fit">Fit image</button></div></div>
+      <div class="field" id="im-orientf"><span class="lbl">Orientation</span><div class="seg" id="im-orient"><button data-v="auto">Auto</button><button data-v="portrait">Portrait</button><button data-v="landscape">Landscape</button></div></div>
+      <div class="field"><span class="lbl">Margin</span><div class="seg" id="im-margin"><button data-v="0">None</button><button data-v="18">Small</button><button data-v="40">Large</button></div></div>
+      <div class="summary" id="im-sum"></div>
+      <div class="field"><label class="lbl" for="im-name">File name</label><div class="namefield"><input class="input" id="im-name" value="images"><span>.pdf</span></div></div>
+      <div class="pfoot2">
+        <button class="btn primary" id="im-go"><i data-ic="download"></i>Convert &amp; download</button>
+        <button class="btn ghost sm" data-reset="images">Start over</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- MERGE -->
+<section class="view tool t-merge" id="view-merge" data-step="1" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="merge" data-s="22"></i></span><div><h2>Merge PDF</h2><p>Combine PDFs in the order you want.</p></div></div>
+    <ol class="steps"><li>Add PDFs</li><li>Arrange &amp; download</li></ol>
+  </div>
+  <label class="drop"><input type="file" accept=".pdf,application/pdf,image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp" multiple hidden>
+    <span class="dic"><i data-ic="upload" data-s="30"></i></span><b>Drop PDFs or images here</b><small>Mix PDFs with photos and scans — each image becomes a page</small><span class="btn accent">Choose files</span></label>
+  <div class="work" hidden>
+    <div class="stage">
+      <div class="bar"><span class="hint">Drag files to change the order. Type page numbers to include only some pages.</span></div>
+      <div class="grid" id="merge-grid"></div>
+    </div>
+    <aside class="panel">
+      <div><h4>Merge settings</h4></div>
+      <div class="summary" id="merge-sum"></div>
+      <div class="field" id="merge-imgf" hidden><label class="lbl" for="merge-isize">Image pages</label><select class="input" id="merge-isize"><option value="a4">A4, image centered</option><option value="letter">US Letter, image centered</option><option value="fit">Same shape as the image</option></select></div>
+      <div class="field"><label class="lbl" for="merge-name">File name</label><div class="namefield"><input class="input" id="merge-name" value="merged"><span>.pdf</span></div></div>
+      <div class="pfoot2">
+        <button class="btn primary" id="merge-go"><i data-ic="download"></i>Merge &amp; download</button>
+        <button class="btn ghost sm" data-reset="merge">Start over</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ORGANIZE -->
+<section class="view tool t-organize" id="view-organize" data-step="1" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="grid" data-s="22"></i></span><div><h2>Organize PDF</h2><p>Reorder, rotate, delete and insert pages.</p></div></div>
+    <ol class="steps"><li>Open a PDF</li><li>Arrange &amp; save</li></ol>
+  </div>
+  <label class="drop"><input type="file" accept=".pdf,application/pdf" multiple hidden>
+    <span class="dic"><i data-ic="upload" data-s="30"></i></span><b>Drop a PDF here</b><small>You can add pages from more PDFs later</small><span class="btn accent">Choose file</span></label>
+  <div class="work" hidden>
+    <div class="stage">
+      <div class="bar">
+        <button class="btn sm" id="org-all">Select all</button>
+        <span class="sep"></span>
+        <button class="btn sm" id="org-rl" title="Rotate selected left"><i data-ic="rotl" data-s="16"></i>Left</button>
+        <button class="btn sm" id="org-rr" title="Rotate selected right"><i data-ic="rotr" data-s="16"></i>Right</button>
+        <button class="btn sm danger" id="org-del"><i data-ic="trash" data-s="16"></i>Delete</button>
+        <span class="grow"></span>
+        <button class="btn sm" id="org-blank"><i data-ic="plus" data-s="16"></i>Blank page</button>
+        <label class="btn sm"><input type="file" accept=".pdf,application/pdf" multiple hidden id="org-addpdf"><i data-ic="upload" data-s="16"></i>Add PDF</label>
+      </div>
+      <div class="grid" id="org-grid"></div>
+    </div>
+    <aside class="panel">
+      <div><h4>Your document</h4></div>
+      <div class="summary" id="org-sum"></div>
+      <ul class="tips"><li>Drag pages to reorder</li><li>Click pages to select several</li><li>Hover a page for quick rotate &amp; delete</li></ul>
+      <div class="field"><label class="lbl" for="org-name">File name</label><div class="namefield"><input class="input" id="org-name"><span>.pdf</span></div></div>
+      <div class="pfoot2">
+        <button class="btn primary" id="org-go"><i data-ic="download"></i>Save &amp; download</button>
+        <button class="btn ghost sm" data-reset="organize">Start over</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- SPLIT -->
+<section class="view tool t-split" id="view-split" data-step="1" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="scissors" data-s="22"></i></span><div><h2>Split PDF</h2><p>Pull out pages or break a PDF into several files.</p></div></div>
+    <ol class="steps"><li>Open a PDF</li><li>Choose &amp; download</li></ol>
+  </div>
+  <label class="drop"><input type="file" accept=".pdf,application/pdf" hidden>
+    <span class="dic"><i data-ic="upload" data-s="30"></i></span><b>Drop a PDF here</b><small>Choose how to split it in the next step</small><span class="btn accent">Choose file</span></label>
+  <div class="work" hidden>
+    <div class="stage">
+      <div class="bar"><span class="hint" id="split-hint"></span><span class="grow"></span><button class="btn sm" id="split-all">Select all</button></div>
+      <div class="grid" id="split-grid"></div>
+    </div>
+    <aside class="panel">
+      <div><h4>How do you want to split?</h4></div>
+      <div class="modes" id="split-modes">
+        <label class="mode on"><input type="radio" name="smode" value="select" checked><div><b>Extract pages</b><small>Click pages to pick them. You get one new PDF.</small></div></label>
+        <label class="mode"><input type="radio" name="smode" value="ranges"><div><b>Custom ranges</b><small>Each range becomes its own PDF.</small>
+          <div class="extra"><input class="input sm" id="split-ranges" placeholder="e.g. 1-3, 4-6, 7-"></div></div></label>
+        <label class="mode"><input type="radio" name="smode" value="every"><div><b>Fixed size</b><small>A new PDF every few pages.</small>
+          <div class="extra row" style="align-items:center;gap:8px"><span>Every</span><div class="stepper"><button type="button" data-d="-1">−</button><input type="number" id="split-every" value="2" min="1"><button type="button" data-d="1">+</button></div><span>pages</span></div></div></label>
+        <label class="mode"><input type="radio" name="smode" value="single"><div><b>Every page</b><small>Each page becomes a separate PDF.</small></div></label>
+      </div>
+      <div class="summary" id="split-sum"></div>
+      <div class="field"><label class="lbl" for="split-name">File name</label><div class="namefield"><input class="input" id="split-name"><span>.pdf</span></div></div>
+      <div class="pfoot2">
+        <button class="btn primary" id="split-go"><i data-ic="download"></i>Split &amp; download</button>
+        <button class="btn ghost sm" data-reset="split">Start over</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- EDIT -->
+<section class="view tool t-edit" id="view-edit" data-step="1" hidden>
+  <div class="tool-head">
+    <div class="tt"><span class="ic"><i data-ic="pen" data-s="22"></i></span><div><h2>Edit &amp; Sign</h2><p>Add a signature and Khmer or English text.</p></div></div>
+    <ol class="steps"><li>Open a PDF</li><li>Add &amp; download</li></ol>
+  </div>
+  <label class="drop"><input type="file" accept=".pdf,application/pdf" hidden>
+    <span class="dic"><i data-ic="upload" data-s="30"></i></span><b>Drop a PDF here</b><small>Then add your signature or text on any page</small><span class="btn accent">Choose file</span></label>
+  <div class="work" hidden>
+    <div class="stage">
+      <div class="bar">
+        <button class="btn sm" id="ed-addtext"><i data-ic="type" data-s="16"></i><span class="hide-sm">Add </span>Text</button>
+        <button class="btn sm" id="ed-addsig"><i data-ic="sign" data-s="16"></i><span class="hide-sm">Add </span>Signature</button>
+        <label class="btn sm" title="Add a logo, stamp or photo"><input type="file" accept="image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp" hidden id="ed-imgfile"><i data-ic="image" data-s="16"></i><span class="hide-sm">Add </span>Image</label>
+        <span class="grow"></span>
+        <span class="pageind" id="ed-pageind"></span>
+        <span class="sep"></span>
+        <button class="btn sm icon" id="ed-zout" title="Zoom out"><i data-ic="minus" data-s="16"></i></button>
+        <span class="zoomval" id="ed-zval">100%</span>
+        <button class="btn sm icon" id="ed-zin" title="Zoom in"><i data-ic="plus" data-s="16"></i></button>
+        <button class="btn sm" id="ed-zfit">Fit</button>
+      </div>
+      <div class="escroll" id="ed-scroll"></div>
+    </div>
+    <aside class="panel" id="ed-panel">
+      <div id="ep-none">
+        <h4 style="margin-bottom:14px">Add to your PDF</h4>
+        <div class="bigadd">
+          <button id="ed-addtext2"><span class="ic"><i data-ic="type" data-s="20"></i></span>Text</button>
+          <button id="ed-addsig2"><span class="ic"><i data-ic="sign" data-s="20"></i></span>Signature</button>
+          <button id="ed-addimg2"><span class="ic"><i data-ic="image" data-s="20"></i></span>Image</button>
+        </div>
+        <ul class="tips" style="margin-top:16px"><li>Items are added to the page you're viewing</li><li>Drag to move, drag the corner to resize</li><li>Khmer typing works with any Khmer keyboard</li></ul>
+        <div id="ep-sigs" style="margin-top:18px" hidden><label class="lbl">Your signatures (click to add again)</label><div class="sigs" id="ed-siglist"></div></div>
+      </div>
+      <div id="ep-text" hidden style="display:flex;flex-direction:column;gap:16px">
+        <div class="row" style="justify-content:space-between;align-items:center"><h4>Text</h4><button class="btn ghost sm" data-desel>Done</button></div>
+        <div class="field"><textarea class="input" id="t-text" rows="3" placeholder="Type here… / វាយអក្សរនៅទីនេះ…"></textarea></div>
+        <div class="field"><label class="lbl">Font</label><div class="fonts" id="t-fonts"></div></div>
+        <div class="row">
+          <div class="field"><label class="lbl">Size</label><div class="stepper"><button type="button" data-sz="-1">−</button><input type="number" id="t-size" min="4" max="200"><button type="button" data-sz="1">+</button></div></div>
+          <div class="field" id="t-boldwrap"><label class="lbl">Style</label><div class="seg"><button id="t-bold" title="Bold"><b>B</b></button></div></div>
+          <div class="field" id="t-weightwrap" hidden><label class="lbl" for="t-weight">Weight</label><select class="input" id="t-weight" style="height:36px;width:128px"></select></div>
+          <div class="field"><label class="lbl">Align</label><div class="seg" id="t-align"><button data-al="left"><i data-ic="al" data-s="16"></i></button><button data-al="center"><i data-ic="ac" data-s="16"></i></button><button data-al="right"><i data-ic="ar" data-s="16"></i></button></div></div>
+        </div>
+        <div class="field"><label class="lbl">Color</label><div class="swatches" id="t-colors"></div></div>
+        <label class="chk srchk"><input type="checkbox" class="searchable" checked><span><b>Searchable text</b><small>Khmer text can be copied and found later in any PDF reader.</small></span></label>
+        <div class="duo"><button class="btn" data-dup><i data-ic="copy" data-s="16"></i>Duplicate</button><button class="btn danger" data-del><i data-ic="trash" data-s="16"></i>Delete</button></div>
+      </div>
+      <div id="ep-image" hidden style="display:flex;flex-direction:column;gap:16px">
+        <div class="row" style="justify-content:space-between;align-items:center"><h4 id="i-title">Signature</h4><button class="btn ghost sm" data-desel>Done</button></div>
+        <div class="selprev checker"><img id="i-prev" alt=""></div>
+        <p class="sub" style="margin:0">Drag the corner handle on the page to resize.</p>
+        <div class="duo"><button class="btn" data-dup><i data-ic="copy" data-s="16"></i>Duplicate</button><button class="btn danger" data-del><i data-ic="trash" data-s="16"></i>Delete</button></div>
+      </div>
+      <div class="field" id="ed-namefield"><label class="lbl" for="ed-name">File name</label><div class="namefield"><input class="input" id="ed-name"><span>.pdf</span></div></div>
+      <div class="pfoot2" style="margin-top:-4px">
+        <button class="btn primary" id="ed-go"><i data-ic="download"></i>Save &amp; download</button>
+        <button class="btn ghost sm" data-reset="edit">Start over</button>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+<footer>Lekha · លេខា · runs entirely in your browser · your files are never uploaded</footer>
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<div class="bsheet" id="blk-sheet" hidden><div class="bsback" data-close></div><div class="bsbox" role="dialog" aria-modal="true" aria-labelledby="bs-title"><span class="bsgrab"></span><h3 id="bs-title"></h3><div class="bslist" id="bs-list"></div></div></div>
+<div class="cmd" id="cmd" hidden><div class="cmdback" data-close></div><div class="cmdbox" role="dialog" aria-modal="true" aria-label="Search tools"><div class="cmdin"><i data-ic="search" data-s="18"></i><input id="cmd-q" placeholder="Search tools — merge, sign, ចុះហត្ថលេខា…" autocomplete="off" aria-label="Search tools"><kbd>Esc</kbd></div><div class="cmdlist" id="cmd-list" role="listbox"></div></div></div>
+<input type="file" id="scan-cam" accept="image/*" capture="environment" multiple hidden>
+
+<!-- Signature modal -->
+<div class="modal t-edit" id="sig-modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="sig-title">
+    <div class="mhead"><h3 id="sig-title">Create your signature</h3><button class="btn ghost icon" data-close><i data-ic="x"></i></button></div>
+    <div class="tabs" id="sig-tabs">
+      <button data-t="draw" class="on"><i data-ic="pen" data-s="15"></i>Draw</button>
+      <button data-t="type"><i data-ic="type" data-s="15"></i>Type</button>
+      <button data-t="upload"><i data-ic="image" data-s="15"></i>Upload image</button>
+    </div>
+    <div class="tpane" data-t="draw">
+      <div class="padwrap"><canvas id="sig-pad"></canvas><span class="padline"></span><span class="padx">×</span><span class="padhint" id="sig-hint">Sign here with your mouse, trackpad or finger</span></div>
+    </div>
+    <div class="tpane" data-t="type" hidden>
+      <input class="input" id="sig-name" placeholder="Type your name / វាយឈ្មោះរបស់អ្នក" style="height:44px;font-size:15px">
+      <div class="sigfonts" id="sig-fonts"></div>
+    </div>
+    <div class="tpane" data-t="upload" hidden>
+      <label class="btn"><input type="file" accept="image/*,.heic,.heif,.tif,.tiff,.svg,.avif,.bmp,.webp" hidden id="sig-file"><i data-ic="upload" data-s="16"></i>Choose image (JPG, PNG, HEIC…)</label>
+      <div class="upbox checker" id="sig-upbox"><span style="color:var(--muted)">A photo or scan of your signature on white paper works best</span></div>
+      <label class="chk"><input type="checkbox" id="sig-bg" checked>Remove white background</label>
+    </div>
+    <div class="mfoot">
+      <div class="inks" id="sig-inks"><span class="lbl">Ink</span></div>
+      <button class="btn ghost" id="sig-clear">Clear</button>
+      <button class="btn primary" id="sig-use">Add to page</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="ask" hidden>
+  <div class="mbox" role="alertdialog" aria-modal="true" style="width:min(420px,100%)">
+    <div class="tpane"><h3 style="margin:0 0 8px;font-size:17px">Are you sure?</h3><p id="ask-msg" style="margin:0;color:var(--muted)"></p></div>
+    <div class="mfoot" style="justify-content:flex-end"><button class="btn ghost" id="ask-no">Cancel</button><button class="btn primary" id="ask-ok" style="--accent:#dc2626">Continue</button></div>
+  </div>
+</div>
+<div id="vpop" hidden></div>
+<div id="busy" hidden><div class="bx"><span class="spin"></span><span id="busy-msg">Working…</span></div></div>
+<div id="toasts"></div>
+
+<script type="text/plain" id="pdfjs-worker-src" data-src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js" data-sri="sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2"></script>
+<script type="text/plain" id="lib-pako" data-src="https://cdn.jsdelivr.net/npm/pako@2.2.0/dist/pako.min.js" data-sri="sha384-vH04Z+zI3w7R5bYp/CyMXrqL2G1nakpI6Sa1+0jVZGPBz42IYZJbJRRm9phihVLH"></script>
+<script type="text/plain" id="lib-utif" data-src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js" data-sri="sha384-RyBmXHdfZ/Uon+ud+/AqSyWpUWnKYt2tkRG/P4gWoRUGDU+qIAV3tGBPNlYTBZEF"></script>
+<script type="text/plain" id="lib-heic" data-src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" data-sri="sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL"></script>
+<script type="text/plain" id="lib-fontkit" data-src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js" data-sri="sha384-2p6U+1mmqF10USehFeRiyG2ESG9FwIqN+jxULn5w9jjQIihSn9Pt13dVCn/Hawjn"></script>
+<script type="text/plain" id="font-kantumruy" data-src="/fonts/kantumruy-pro.ttf"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js" integrity="sha384-DdGlNq+wVXAn83gXqwyeFHB7iyXy6L0rLrNzgDmhKWPjiJLg9vj6qosYmZmkMfQ+" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.4.1/dist/docx-preview.min.js" integrity="sha384-DifWB1GSGsQgwTegPEbGdEMnGZpmfhUsx9A3WuHv+rfQVCFXMhawW/v4AZcP1FzL" crossorigin="anonymous"></script>
+<script src="/loader.js"></script>
+</body>
+</html>

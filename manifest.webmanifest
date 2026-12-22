@@ -1,0 +1,29 @@
+{
+ "name": "Lekha \u00b7 \u179b\u17c1\u1781\u17b6",
+ "short_name": "Lekha",
+ "description": "Lekha (\u179b\u17c1\u1781\u17b6): free private PDF tools in Khmer and English. Merge, split, organize, read, summarise and highlight, sign, add Khmer text, scan and convert images. Nothing is uploaded.",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#1e2f5e",
+ "theme_color": "#1e2f5e",
+ "lang": "km",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

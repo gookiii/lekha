@@ -1,0 +1,1 @@
+try{var t=localStorage.getItem('lekha-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var l=localStorage.getItem('lekha-lang');if(l)document.documentElement.lang=l}catch(e){}
